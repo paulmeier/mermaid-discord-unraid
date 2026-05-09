@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Maintainer>
+  <Icon>https://raw.githubusercontent.com/paulmeier/mermaid-discord-unraid/main/icons/mermaid-discord-bot.png</Icon>
+  <Profile>Maintainer of the Mermaid Discord Bot Unraid template. The bot automatically renders Mermaid diagram code blocks posted in Discord channels into PNG images using local Chromium rendering.</Profile>
+  <WebPage>https://github.com/paulmeier/mermaid-discord-unraid</WebPage>
+</Maintainer>

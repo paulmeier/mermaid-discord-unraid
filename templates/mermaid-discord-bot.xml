@@ -1,0 +1,102 @@
+<Container>
+  <Name>Mermaid Discord Bot</Name>
+  <Repository>paulmeier/mermaid-discord-bot:latest</Repository>
+  <Registry>https://hub.docker.com/r/paulmeier/mermaid-discord-bot</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Shell>sh</Shell>
+  <ExtraParams>--shm-size=256m --restart=unless-stopped</ExtraParams>
+
+  <Support>https://github.com/paulmeier/mermaid-discord-unraid/issues</Support>
+  <Project>https://github.com/paulmeier/mermaid-discord-bot</Project>
+
+  <Category>Tools: Utilities;Status: Stable</Category>
+
+  <Icon>https://raw.githubusercontent.com/paulmeier/mermaid-discord-unraid/main/icons/mermaid-discord-bot.png</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/paulmeier/mermaid-discord-unraid/main/templates/mermaid-discord-bot.xml</TemplateURL>
+
+  <Overview>
+    A Discord bot that automatically detects and renders Mermaid diagram code blocks
+    in chat messages, replying with a rendered PNG image — no commands required.
+    Post any message containing a fenced mermaid block and the bot renders it
+    locally using Chromium and mermaid-cli, then replies with the image.
+  </Overview>
+
+  <ExtraSearchTerms>mermaid diagram discord bot chart graph flowchart sequence render png chromium</ExtraSearchTerms>
+
+  <!-- REQUIRED -->
+  <Config Name="DISCORD_TOKEN"
+          Target="DISCORD_TOKEN"
+          Default=""
+          Type="Variable"
+          Mask="true"
+          Display="always"
+          Required="true"
+          Description="Discord bot token. Create one at https://discord.com/developers/applications and enable the Message Content Intent.">
+  </Config>
+
+  <!-- OPTIONAL RENDERING -->
+  <Config Name="MERMAID_THEME"
+          Target="MERMAID_THEME"
+          Default="default"
+          Type="Variable"
+          Display="always"
+          Required="false"
+          Description="Diagram theme. One of: default, dark, forest, neutral, base">
+  </Config>
+
+  <Config Name="MERMAID_BACKGROUND"
+          Target="MERMAID_BACKGROUND"
+          Default="white"
+          Type="Variable"
+          Display="always"
+          Required="false"
+          Description="Background colour for rendered diagrams. Any CSS colour value or transparent.">
+  </Config>
+
+  <!-- OPTIONAL LIMITS -->
+  <Config Name="RENDER_COOLDOWN_MS"
+          Target="RENDER_COOLDOWN_MS"
+          Default="10000"
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Description="Milliseconds a user must wait between renders (per-user rate limit).">
+  </Config>
+
+  <Config Name="MAX_DIAGRAMS_PER_MESSAGE"
+          Target="MAX_DIAGRAMS_PER_MESSAGE"
+          Default="3"
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Description="Maximum number of diagrams rendered from a single message.">
+  </Config>
+
+  <Config Name="RENDER_TIMEOUT_MS"
+          Target="RENDER_TIMEOUT_MS"
+          Default="60000"
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Description="Milliseconds before a render attempt is aborted. Increase if large diagrams time out.">
+  </Config>
+
+  <!-- TEMP VOLUME (Chromium renders here) -->
+  <Config Name="Temp Directory"
+          Target="/tmp"
+          Default=""
+          Mode="rw"
+          Type="Path"
+          Display="advanced"
+          Required="false"
+          Description="Optional host path for the container tmp directory used during rendering.">
+  </Config>
+
+  <Description>
+    Mermaid Discord Bot listens for messages containing fenced mermaid code blocks and
+    replies with a rendered PNG diagram. Rendering is fully local — Chromium and mermaid-cli
+    run inside the container with no external API calls. Configure the bot token and optional
+    theme and rate-limit settings via environment variables.
+  </Description>
+</Container>
